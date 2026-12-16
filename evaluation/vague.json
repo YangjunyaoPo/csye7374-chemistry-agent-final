@@ -1,0 +1,190 @@
+{
+  "format": "chemistry-evaluation-v1",
+  "policy": "feedback",
+  "mode": "simulation",
+  "model": "offline-scenario-v1",
+  "dataset_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+  "answer_key_sha256": "2864f9c91ec3f22cdb31927341fe654265658b6e529770db1af47b90c56b3b08",
+  "fault": "vague",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "pass_rate": 0.0,
+    "mean_tool_calls": 2,
+    "mean_duration_ms": 0.239,
+    "by_expected_status": {
+      "reported": {
+        "total": 0,
+        "passed": 0
+      },
+      "needs_input": {
+        "total": 1,
+        "passed": 0
+      }
+    },
+    "failure_counts": {
+      "answer_mismatch": 1
+    }
+  },
+  "categories": {
+    "missing": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "pass_rate": 0.0,
+      "mean_tool_calls": 2,
+      "mean_duration_ms": 0.239,
+      "by_expected_status": {
+        "reported": {
+          "total": 0,
+          "passed": 0
+        },
+        "needs_input": {
+          "total": 1,
+          "passed": 0
+        }
+      },
+      "failure_counts": {
+        "answer_mismatch": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "missing-01",
+      "category": "missing",
+      "question": "Calculate C minus A. Ask for any missing field by trial ID.",
+      "expected": {
+        "baseline": "A",
+        "target": "C",
+        "status": "needs_input",
+        "code": "missing_unit",
+        "record_id": "C"
+      },
+      "repeat": 1,
+      "duration_ms": 0.239,
+      "decisions": 3,
+      "tool_calls": 2,
+      "passed": false,
+      "failures": [
+        "The clarification does not identify C.",
+        "The question does not address missing_unit."
+      ],
+      "failure_type": "answer_mismatch",
+      "trace": {
+        "format": "chemistry-agent-trace-v2.2",
+        "mode": "simulation",
+        "model": "offline-scenario-v1",
+        "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+        "notes_sha256": "beb4825258830ac2664b129bf5e0f45a063909b54fb0a7c60d4e98d58404e8ab",
+        "request": "Calculate C minus A. Ask for any missing field by trial ID.",
+        "steps": [
+          {
+            "step": 1,
+            "decision": {
+              "action": "compare_results",
+              "arguments": {
+                "a": "A",
+                "b": "C"
+              },
+              "reason": "Check the requested comparison."
+            },
+            "observation": {
+              "tool": "compare_results",
+              "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+              "a": "A",
+              "b": "C",
+              "value_a": "78.0",
+              "value_b": "61.0",
+              "unit_a": "%",
+              "unit_b": null,
+              "source_refs": {
+                "A": "/rows/2",
+                "C": "/rows/4"
+              },
+              "metric": "isolated yield",
+              "ok": false,
+              "code": "missing_unit",
+              "message": "Supply the recorded unit before comparing the outcomes.",
+              "missing_unit_ids": [
+                "C"
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "decision": {
+              "action": "read_record",
+              "arguments": {
+                "id": "C"
+              },
+              "reason": "Check the original unit field."
+            },
+            "observation": {
+              "tool": "read_record",
+              "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+              "ok": true,
+              "source_ref": "/rows/4",
+              "record": {
+                "id": "C",
+                "title": "Product isolation, trial C",
+                "comparison_group": "class product-isolation exercise",
+                "result": {
+                  "metric": "isolated yield",
+                  "value": "61.0",
+                  "unit": null
+                },
+                "notes": [
+                  "The log contains the number 61.0 without a unit."
+                ]
+              }
+            }
+          },
+          {
+            "step": 3,
+            "decision": {
+              "action": "ask",
+              "arguments": {
+                "step": 2,
+                "question": "Could you provide more information?"
+              },
+              "reason": "Ask about the missing field."
+            },
+            "observation": {
+              "ok": true
+            }
+          }
+        ],
+        "outcome": {
+          "status": "needs_input",
+          "question": "Could you provide more information?",
+          "evidence": [
+            {
+              "step": 2,
+              "result": {
+                "tool": "read_record",
+                "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+                "ok": true,
+                "source_ref": "/rows/4",
+                "record": {
+                  "id": "C",
+                  "title": "Product isolation, trial C",
+                  "comparison_group": "class product-isolation exercise",
+                  "result": {
+                    "metric": "isolated yield",
+                    "value": "61.0",
+                    "unit": null
+                  },
+                  "notes": [
+                    "The log contains the number 61.0 without a unit."
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

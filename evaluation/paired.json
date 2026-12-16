@@ -1,0 +1,155 @@
+{
+  "design": "Paired offline simulation with known operands, identical JSON and the same grading rules.",
+  "baseline_commit": "79ea07a504568af94c822d35ed7f4c1222637b34",
+  "data_sha256": "fc4508f19e657231aa787ea4be92d8c3bf67f1c10e49aec7bd7e57373b07743d",
+  "cases": 60,
+  "mini_passed": 51,
+  "final_passed": 60,
+  "changes": {
+    "units-01": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-02": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-03": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-04": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-05": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-06": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-07": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-08": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    },
+    "units-09": {
+      "mini": {
+        "passed": false,
+        "errors": [
+          "Expected reported, got needs_input."
+        ],
+        "status": "needs_input",
+        "first_observation": "different_units"
+      },
+      "final": {
+        "passed": true,
+        "errors": [],
+        "status": "reported",
+        "first_observation": "ok"
+      }
+    }
+  },
+  "unchanged_failures": []
+}

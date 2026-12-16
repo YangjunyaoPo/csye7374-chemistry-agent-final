@@ -1,0 +1,19 @@
+id,title,comparison_group,metric,value,unit,notes
+A,"Product isolation, trial A",class product-isolation exercise,isolated yield,78.0,%,No visible solid remained in the transfer vessel.
+B,"Product isolation, trial B",class product-isolation exercise,isolated yield,64.5,%,Visible solid remained on the transfer vessel after transfer.
+C,"Product isolation, trial C",class product-isolation exercise,isolated yield,61.0,,The log contains the number 61.0 without a unit.
+D,"Product isolation, trial D",class product-isolation exercise,isolated yield,72.5,,The unit field was left blank.
+E,"Product isolation, trial E",class product-isolation exercise,isolated yield,,%,The yield value was not entered.
+F,"Product isolation, trial F",class product-isolation exercise,isolated yield,nd,%,The recorder used a nonnumeric abbreviation.
+G,"Product isolation, trial G",class product-isolation exercise,,51.0,%,The measurement name is missing.
+H,"Other exercise, trial H",other exercise,isolated yield,70.0,%,This trial belongs to a separate exercise.
+I,"Purity check, trial I",class product-isolation exercise,purity,89.0,%,This record describes purity.
+J,"Product isolation, trial J",class product-isolation exercise,isolated yield,78,percent,The student spelled out the unit.
+K,"Product isolation, trial K",class product-isolation exercise,isolated yield,88.75,%,No visible residue was noted.
+L,"Product isolation, trial L",class product-isolation exercise,isolated yield,40.0,%,Some solid remained on the transfer vessel.
+M1,Sample M1,sample weighing,mass,1.20,g,
+M2,Sample M2,sample weighing,mass,950,mg,
+M3,Sample M3,sample weighing,mass,0.002,kg,
+M4,Sample M4,sample weighing,mass,2,mL,The notebook lists a volume unit for a mass.
+V1,Sample V1,liquid measurement,volume,0.75,L,
+V2,Sample V2,liquid measurement,volume,800,mL,

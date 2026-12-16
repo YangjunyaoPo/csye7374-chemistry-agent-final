@@ -1,0 +1,145 @@
+{
+  "format": "chemistry-agent-trace-v2.2",
+  "mode": "live",
+  "model": "qwen3-14b-csye7374",
+  "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+  "notes_sha256": "beb4825258830ac2664b129bf5e0f45a063909b54fb0a7c60d4e98d58404e8ab",
+  "request": "Using A as the baseline, compare trial B and trial K in isolated yield.",
+  "steps": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "compare_results",
+        "arguments": {
+          "a": "A",
+          "b": "B"
+        },
+        "reason": "Compute B minus A for isolated yield comparison."
+      },
+      "observation": {
+        "tool": "compare_results",
+        "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+        "a": "A",
+        "b": "B",
+        "value_a": "78.0",
+        "value_b": "64.5",
+        "unit_a": "%",
+        "unit_b": "%",
+        "source_refs": {
+          "A": "/rows/2",
+          "B": "/rows/3"
+        },
+        "metric": "isolated yield",
+        "unit": "%",
+        "ok": true,
+        "difference": "-13.5",
+        "difference_unit": "percentage points",
+        "direction": "lower"
+      }
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "compare_results",
+        "arguments": {
+          "a": "A",
+          "b": "K"
+        },
+        "reason": "Compute K minus A for isolated yield comparison."
+      },
+      "observation": {
+        "tool": "compare_results",
+        "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+        "a": "A",
+        "b": "K",
+        "value_a": "78.0",
+        "value_b": "88.75",
+        "unit_a": "%",
+        "unit_b": "%",
+        "source_refs": {
+          "A": "/rows/2",
+          "K": "/rows/12"
+        },
+        "metric": "isolated yield",
+        "unit": "%",
+        "ok": true,
+        "difference": "10.75",
+        "difference_unit": "percentage points",
+        "direction": "higher"
+      }
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "report",
+        "arguments": {
+          "kind": "comparison",
+          "steps": [
+            1,
+            2
+          ]
+        },
+        "reason": "Report the signed differences between A and B, and A and K in isolated yield."
+      },
+      "observation": {
+        "ok": true,
+        "accepted_steps": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "outcome": {
+    "status": "reported",
+    "kind": "comparison",
+    "evidence": [
+      {
+        "step": 1,
+        "result": {
+          "tool": "compare_results",
+          "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+          "a": "A",
+          "b": "B",
+          "value_a": "78.0",
+          "value_b": "64.5",
+          "unit_a": "%",
+          "unit_b": "%",
+          "source_refs": {
+            "A": "/rows/2",
+            "B": "/rows/3"
+          },
+          "metric": "isolated yield",
+          "unit": "%",
+          "ok": true,
+          "difference": "-13.5",
+          "difference_unit": "percentage points",
+          "direction": "lower"
+        }
+      },
+      {
+        "step": 2,
+        "result": {
+          "tool": "compare_results",
+          "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+          "a": "A",
+          "b": "K",
+          "value_a": "78.0",
+          "value_b": "88.75",
+          "unit_a": "%",
+          "unit_b": "%",
+          "source_refs": {
+            "A": "/rows/2",
+            "K": "/rows/12"
+          },
+          "metric": "isolated yield",
+          "unit": "%",
+          "ok": true,
+          "difference": "10.75",
+          "difference_unit": "percentage points",
+          "direction": "higher"
+        }
+      }
+    ]
+  }
+}
