@@ -1,0 +1,26 @@
+{
+  "original": {
+    "attempts": 60,
+    "rejection_codes": {
+      "direction_mismatch": 57
+    },
+    "computed": [
+      "paraphrase-09",
+      "invalid-01",
+      "invalid-02"
+    ],
+    "accepted": [
+      "paraphrase-09",
+      "invalid-01",
+      "invalid-02"
+    ]
+  },
+  "revised": {
+    "attempts": 60,
+    "rejection_codes": {
+      "direction_mismatch": 60
+    },
+    "computed": [],
+    "accepted": []
+  }
+}

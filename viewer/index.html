@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Evidence viewer | Chemistry Experiment Results Assistant</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="samples.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <span class="brand">Chemistry Experiment Results Assistant</span>
+      <nav aria-label="View">
+        <button id="showTrace" aria-pressed="true">Run history</button>
+        <button id="showReport" aria-pressed="false">Evaluation</button>
+      </nav>
+      <button id="openFile">Open JSON…</button>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <div id="notice" class="wrap" role="alert" hidden></div>
+  <main class="wrap">
+    <section id="traceView" aria-label="Run history">
+      <div class="tools">
+        <select id="run" aria-label="Select a saved run"></select>
+        <span class="origin" id="origin"></span>
+        <button class="link" id="backReport" hidden>Back to results</button>
+        <button class="link" id="traceJSON">View JSON</button>
+      </div>
+      <h1 id="request"></h1>
+      <div id="context" hidden></div>
+      <div class="trace">
+        <aside>
+          <h2 id="stepTitle">Agent decisions</h2>
+          <ol id="steps"></ol>
+        </aside>
+        <section id="detail" aria-live="polite" aria-atomic="true"></section>
+      </div>
+    </section>
+    <section id="reportView" aria-label="Evaluation" hidden>
+      <div class="tools">
+        <select id="report" aria-label="Select an evaluation"></select>
+        <span class="origin" id="reportOrigin"></span>
+        <button id="reportJSON" class="link">View JSON</button>
+      </div>
+      <div id="reportData"></div>
+    </section>
+  </main>
+  <footer id="control">
+    <div class="wrap bar">
+      <button class="link" id="restart" aria-keyshortcuts="Home">Restart</button>
+      <span id="progress"></span>
+      <button class="secondary" id="back" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="primary" id="next" aria-keyshortcuts="ArrowRight">Next step →</button>
+    </div>
+  </footer>
+  <dialog id="inspector" aria-labelledby="dialogTitle">
+    <div class="bar">
+      <h2 id="dialogTitle"></h2>
+      <form method="dialog"><button class="secondary">Close</button></form>
+    </div>
+    <pre id="raw"></pre>
+  </dialog>
+</body>
+</html>

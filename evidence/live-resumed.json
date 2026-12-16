@@ -1,0 +1,182 @@
+{
+  "format": "chemistry-agent-trace-v2.2",
+  "mode": "live",
+  "model": "qwen3-14b-csye7374",
+  "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+  "notes_sha256": "beb4825258830ac2664b129bf5e0f45a063909b54fb0a7c60d4e98d58404e8ab",
+  "request": "Calculate C minus A. Ask for any missing field by trial ID.",
+  "steps": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "compare_results",
+        "arguments": {
+          "a": "A",
+          "b": "C"
+        },
+        "reason": "Compute C minus A using confirmed units."
+      },
+      "observation": {
+        "tool": "compare_results",
+        "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+        "a": "A",
+        "b": "C",
+        "value_a": "78.0",
+        "value_b": "61.0",
+        "unit_a": "%",
+        "unit_b": "%",
+        "source_refs": {
+          "A": "/rows/2",
+          "C": "/rows/4"
+        },
+        "metric": "isolated yield",
+        "unit": "%",
+        "ok": true,
+        "difference": "-17",
+        "difference_unit": "percentage points",
+        "direction": "lower"
+      }
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "report",
+        "arguments": {
+          "kind": "comparison",
+          "steps": [
+            1
+          ]
+        },
+        "reason": "Report the signed difference between C and A."
+      },
+      "observation": {
+        "ok": true,
+        "accepted_steps": [
+          1
+        ]
+      }
+    }
+  ],
+  "context": {
+    "prior": {
+      "format": "chemistry-agent-trace-v2.1",
+      "mode": "live",
+      "model": "qwen3-14b-csye7374",
+      "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+      "notes_sha256": "beb4825258830ac2664b129bf5e0f45a063909b54fb0a7c60d4e98d58404e8ab",
+      "request": "Calculate C minus A. Ask for any missing field by trial ID.",
+      "steps": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "compare_results",
+            "arguments": {
+              "a": "A",
+              "b": "C"
+            },
+            "reason": "Compute the difference between trial C and trial A."
+          },
+          "observation": {
+            "tool": "compare_results",
+            "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+            "a": "A",
+            "b": "C",
+            "value_a": "78.0",
+            "value_b": "61.0",
+            "unit_a": "%",
+            "unit_b": null,
+            "source_refs": {
+              "A": "/rows/2",
+              "C": "/rows/4"
+            },
+            "metric": "isolated yield",
+            "ok": false,
+            "code": "missing_unit",
+            "message": "Supply the recorded unit before comparing the outcomes.",
+            "missing_unit_ids": [
+              "C"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "ask",
+            "arguments": {
+              "question": "What is the unit for trial C?",
+              "step": 1
+            },
+            "reason": "The unit for trial C is missing and needed to proceed with the comparison."
+          },
+          "observation": {
+            "ok": true
+          }
+        }
+      ],
+      "outcome": {
+        "status": "needs_input",
+        "question": "What is the unit for trial C?",
+        "evidence": [
+          {
+            "step": 1,
+            "result": {
+              "tool": "compare_results",
+              "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+              "a": "A",
+              "b": "C",
+              "value_a": "78.0",
+              "value_b": "61.0",
+              "unit_a": "%",
+              "unit_b": null,
+              "source_refs": {
+                "A": "/rows/2",
+                "C": "/rows/4"
+              },
+              "metric": "isolated yield",
+              "ok": false,
+              "code": "missing_unit",
+              "message": "Supply the recorded unit before comparing the outcomes.",
+              "missing_unit_ids": [
+                "C"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "correction": {
+      "id": "C",
+      "unit": "%",
+      "step": 1
+    }
+  },
+  "outcome": {
+    "status": "reported",
+    "kind": "comparison",
+    "evidence": [
+      {
+        "step": 1,
+        "result": {
+          "tool": "compare_results",
+          "source_sha256": "3e998538cd41206a891eb9e5b36a0e3b72c7f82b258d40517604d3729a8bbb2f",
+          "a": "A",
+          "b": "C",
+          "value_a": "78.0",
+          "value_b": "61.0",
+          "unit_a": "%",
+          "unit_b": "%",
+          "source_refs": {
+            "A": "/rows/2",
+            "C": "/rows/4"
+          },
+          "metric": "isolated yield",
+          "unit": "%",
+          "ok": true,
+          "difference": "-17",
+          "difference_unit": "percentage points",
+          "direction": "lower"
+        }
+      }
+    ]
+  }
+}
